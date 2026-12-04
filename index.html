@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BioRecursos · Banco de recursos de Biologia</title>
+  <meta name="description" content="Banco de recursos para professores de Ciências Naturais e Biologia: apresentações, resumos, jogos, escape rooms, quizzes, fichas e padlets, organizados por ano.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+</head>
+<body>
+
+  <!-- ===== CABEÇALHO ===== -->
+  <header class="topo">
+    <a href="#" class="logo" aria-label="BioRecursos — início">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" fill="#e9f7df"/>
+        <path d="M14 34c2-14 12-21 22-22-1 10-8 20-22 22z" fill="#58b947"/>
+        <path d="M14 34c5-6 10-10 17-15" stroke="#2f7d32" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span>Bio<b>Recursos</b></span>
+    </a>
+    <nav class="menu">
+      <a href="#anos">Anos</a>
+      <a href="#explorar">Explorar</a>
+      <a href="adicionar.html" class="btn-menu">+ Adicionar recurso</a>
+    </nav>
+  </header>
+
+  <!-- ===== HERÓI ===== -->
+  <section class="heroi">
+    <div class="deco" aria-hidden="true">
+      <!-- folha -->
+      <svg class="d d1" viewBox="0 0 100 100"><path d="M15 85C20 40 50 15 90 10 85 50 60 80 15 85z" fill="#7cc242"/><path d="M15 85C35 60 55 40 80 22" stroke="#3f8a2e" stroke-width="3" fill="none"/></svg>
+      <!-- célula -->
+      <svg class="d d2" viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="44" ry="38" fill="#c8f0ef" stroke="#4fb3bf" stroke-width="4"/><circle cx="56" cy="46" r="14" fill="#b67be6"/><circle cx="56" cy="46" r="5" fill="#7e46b8"/><ellipse cx="28" cy="60" rx="9" ry="5" fill="#ff8a5b"/><ellipse cx="70" cy="70" rx="7" ry="4" fill="#ff8a5b"/><circle cx="30" cy="36" r="3" fill="#4fb3bf"/><circle cx="76" cy="34" r="3" fill="#4fb3bf"/></svg>
+      <!-- ADN -->
+      <svg class="d d3" viewBox="0 0 60 140"><path d="M10 5C50 25 50 45 10 65S-30 105 10 125" stroke="#5b8def" stroke-width="5" fill="none" transform="translate(10 0)"/><path d="M50 5C10 25 10 45 50 65S90 105 50 125" stroke="#e85d75" stroke-width="5" fill="none" transform="translate(-10 0)"/><g stroke="#f5b700" stroke-width="3"><line x1="17" y1="15" x2="43" y2="15"/><line x1="22" y1="35" x2="38" y2="35"/><line x1="17" y1="55" x2="43" y2="55"/><line x1="17" y1="75" x2="43" y2="75"/><line x1="22" y1="95" x2="38" y2="95"/><line x1="17" y1="115" x2="43" y2="115"/></g></svg>
+      <!-- borboleta -->
+      <svg class="d d4" viewBox="0 0 100 80"><g class="asa-e"><path d="M48 40C30 5 5 5 8 25s25 20 40 15z" fill="#ff8a5b"/><path d="M48 42C30 50 15 70 28 74s18-15 20-32z" fill="#f5b700"/></g><g class="asa-d"><path d="M52 40C70 5 95 5 92 25S67 45 52 40z" fill="#ff8a5b"/><path d="M52 42C70 50 85 70 72 74S54 59 52 42z" fill="#f5b700"/></g><rect x="47" y="25" width="6" height="35" rx="3" fill="#4a3426"/><path d="M49 26C46 15 42 10 38 8M51 26c3-11 7-16 11-18" stroke="#4a3426" stroke-width="2" fill="none"/></svg>
+      <!-- microscópio -->
+      <svg class="d d5" viewBox="0 0 100 100"><rect x="20" y="85" width="60" height="9" rx="4" fill="#3d4a5c"/><path d="M60 85c0-20-8-32-22-36" stroke="#3d4a5c" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="36" y="8" width="14" height="44" rx="4" transform="rotate(-25 43 30)" fill="#5b8def"/><rect x="25" y="62" width="34" height="6" rx="3" fill="#3d4a5c"/><circle cx="58" cy="10" r="6" fill="#f5b700"/></svg>
+      <!-- peixe -->
+      <svg class="d d6" viewBox="0 0 120 70"><path d="M20 35C40 5 85 5 100 35 85 65 40 65 20 35z" fill="#4fb3bf"/><path d="M22 35L2 15v40z" fill="#3a9aa5"/><circle cx="82" cy="30" r="5" fill="#fff"/><circle cx="83" cy="30" r="2.5" fill="#123"/><path d="M55 20c5 10 5 20 0 30" stroke="#3a9aa5" stroke-width="3" fill="none"/></svg>
+      <!-- cogumelo -->
+      <svg class="d d7" viewBox="0 0 100 100"><path d="M10 50C10 20 90 20 90 50z" fill="#e85d75"/><circle cx="35" cy="38" r="6" fill="#fff"/><circle cx="60" cy="32" r="5" fill="#fff"/><circle cx="74" cy="44" r="4" fill="#fff"/><path d="M38 50h24l-4 40H42z" fill="#fff3e0" stroke="#e0c9a6" stroke-width="2"/></svg>
+      <!-- flor -->
+      <svg class="d d8" viewBox="0 0 100 100"><path d="M50 55v42" stroke="#58b947" stroke-width="5"/><path d="M50 80c10-10 22-10 28-6-8 8-18 10-28 6z" fill="#7cc242"/><g fill="#b67be6"><circle cx="50" cy="22" r="14"/><circle cx="72" cy="38" r="14"/><circle cx="64" cy="62" r="14"/><circle cx="36" cy="62" r="14"/><circle cx="28" cy="38" r="14"/></g><circle cx="50" cy="44" r="11" fill="#f5b700"/></svg>
+    </div>
+
+    <div class="heroi-conteudo">
+      <span class="etiqueta">🔬 Para professores de Ciências Naturais e Biologia</span>
+      <h1>Todos os teus recursos de <span class="destaque">Biologia</span>, num só lugar</h1>
+      <p class="sub">Apresentações, resumos, jogos de cartas, escape rooms, quizzes, fichas, padlets e links úteis — organizados do 5.º ao 12.º ano.</p>
+      <form class="pesquisa" id="form-pesquisa" role="search">
+        <span aria-hidden="true">🔎</span>
+        <input type="search" id="pesquisa-heroi" placeholder="Pesquisar: fotossíntese, célula, ecossistemas…" aria-label="Pesquisar recursos">
+        <button type="submit">Procurar</button>
+      </form>
+      <div class="estatisticas" id="estatisticas"></div>
+    </div>
+  </section>
+
+  <!-- ===== ANOS ===== -->
+  <section class="seccao" id="anos">
+    <div class="seccao-titulo">
+      <h2>Escolhe o ano de escolaridade</h2>
+      <p>Cada ano tem os seus temas e recursos próprios.</p>
+    </div>
+    <div class="grelha-anos" id="grelha-anos"></div>
+  </section>
+
+  <!-- ===== EXPLORAR ===== -->
+  <section class="seccao explorar" id="explorar">
+    <div class="explorar-cabecalho" id="explorar-cabecalho"></div>
+
+    <div class="filtros">
+      <div class="pills-anos" id="pills-anos" role="tablist" aria-label="Ano de escolaridade"></div>
+      <div class="chips-tipos" id="chips-tipos" aria-label="Tipo de recurso"></div>
+      <div class="linha-filtros">
+        <label class="campo">
+          <span>Tema</span>
+          <select id="filtro-tema"></select>
+        </label>
+        <label class="campo campo-pesquisa">
+          <span>Pesquisa</span>
+          <input type="search" id="pesquisa" placeholder="Palavra-chave…">
+        </label>
+        <label class="campo">
+          <span>Origem</span>
+          <select id="filtro-origem">
+            <option value="">Todos</option>
+            <option value="meus">📁 Do banco (ficheiros)</option>
+            <option value="externos">🌐 Externos (links)</option>
+          </select>
+        </label>
+        <label class="campo">
+          <span>Ordenar</span>
+          <select id="ordenar">
+            <option value="recentes">Mais recentes</option>
+            <option value="az">A → Z</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <p class="resultado-contagem" id="contagem" aria-live="polite"></p>
+    <div class="grelha-recursos" id="grelha-recursos"></div>
+  </section>
+
+  <!-- ===== RODAPÉ ===== -->
+  <footer class="rodape">
+    <svg class="onda" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40c180 40 360 50 540 30S900 0 1080 20s270 50 360 40v30H0z" fill="currentColor"/></svg>
+    <div class="rodape-conteudo">
+      <p><b>BioRecursos</b> · feito por professores, para professores 🌱</p>
+      <p class="pequeno">Queres contribuir? Vê o <a href="adicionar.html">guia para adicionar recursos</a>.</p>
+    </div>
+  </footer>
+
+  <script src="dados/recursos.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
