@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="estilo.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
 </head>
 <body>
@@ -21,13 +21,13 @@
 
   <main class="pagina-form">
     <h1>🌱 Adicionar um recurso novo</h1>
-    <p>O site não tem servidor nem base de dados: todos os recursos estão listados num único ficheiro, <span class="caminho">dados/recursos.js</span>. Adicionar um recurso é só acrescentar uma entrada a esse ficheiro — diretamente no GitHub, sem instalar nada.</p>
+    <p>O site não tem servidor nem base de dados: todos os recursos estão listados num único ficheiro, <span class="caminho">recursos.js</span>. Adicionar um recurso é só acrescentar uma entrada a esse ficheiro — diretamente no GitHub, sem instalar nada.</p>
 
     <ol class="passos">
       <li><b>Carrega o ficheiro (se for um ficheiro).</b> No GitHub, abre a pasta <span class="caminho">ficheiros/</span> → pasta do ano (ex.: <code>9ano</code>) → <i>Add file → Upload files</i> → arrasta o PPT/PDF → <i>Commit changes</i>.<br>
         <span class="dica">Recursos externos (uma escape room no Genially, um Wordwall, um Kahoot, um padlet, um site útil…) não precisam deste passo: basta colar o link no formulário. Ficam integrados no banco, no ano e tema certos, com a etiqueta 🌐 Externo.</span></li>
       <li><b>Preenche o formulário abaixo.</b> Ele gera o bloco de código pronto a colar.</li>
-      <li><b>Cola no ficheiro de dados.</b> No GitHub, abre <span class="caminho">dados/recursos.js</span> → ícone do lápis ✏️ → cola o bloco logo a seguir à linha <code>ADICIONA OS RECURSOS NOVOS AQUI</code> → <i>Commit changes</i>.</li>
+      <li><b>Cola no ficheiro de dados.</b> No GitHub, abre <span class="caminho">recursos.js</span> → ícone do lápis ✏️ → cola o bloco logo a seguir à linha <code>ADICIONA OS RECURSOS NOVOS AQUI</code> → <i>Commit changes</i>.</li>
       <li><b>Pronto!</b> Em 1–2 minutos o recurso aparece no site, com a etiqueta <b>NOVO</b> durante 30 dias.</li>
     </ol>
 
@@ -64,7 +64,7 @@
         </label>
       </form>
 
-      <h3 style="margin:1.5rem 0 .6rem">Código para colar em <span class="caminho">dados/recursos.js</span></h3>
+      <h3 style="margin:1.5rem 0 .6rem">Código para colar em <span class="caminho">recursos.js</span></h3>
       <pre class="codigo" id="g-saida"></pre>
       <button class="botao" id="g-copiar" type="button">📋 Copiar código</button>
       <div class="aviso">⚠️ Não te esqueças da <b>vírgula</b> no fim do bloco (já vem incluída) e de colar <b>dentro</b> dos parênteses retos <code>[ ]</code> da lista.</div>
@@ -76,7 +76,7 @@
     <div class="rodape-conteudo"><p><b>BioRecursos</b> · feito por professores, para professores 🌱</p></div>
   </footer>
 
-  <script src="dados/recursos.js"></script>
+  <script src="recursos.js"></script>
   <script>
   (function () {
     const $ = (s) => document.querySelector(s);
