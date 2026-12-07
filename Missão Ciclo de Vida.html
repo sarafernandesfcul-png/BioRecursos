@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missão Ciclo de Vida – Ciências Naturais 5.º ano</title>
+<style>
+:root{--bg:#dff2ee;--card:#fff;--ink:#1f3a34;--green:#2e9e5b;--red:#e0523f;--sun:#ffc93c;--pond:#2f80c2;--line:#b8dcd2}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;justify-content:center;padding:14px;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;font-size:18px;line-height:1.45}
+main{width:100%;max-width:620px}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:6px}
+.score{background:var(--sun);border-radius:20px;padding:2px 12px}
+.bar{height:10px;background:#fff;border-radius:8px;overflow:hidden;margin-bottom:14px;border:2px solid var(--line)}
+.bar i{display:block;height:100%;background:var(--green);transition:width .4s}
+.card{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:20px;text-align:center}
+.big{font-size:64px;margin:0}
+.q{font-size:22px;font-weight:700;margin:8px 0 16px}
+.small{font-size:14px;opacity:.7;margin:0}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+button{font:inherit;font-weight:700;color:var(--ink);background:#f1faf7;border:3px solid var(--line);border-radius:16px;padding:12px;cursor:pointer;transition:transform .1s}
+button:hover:not(:disabled){transform:translateY(-2px);border-color:var(--pond)}
+button:focus-visible{outline:4px solid var(--pond);outline-offset:2px}
+button.go{background:var(--green);border-color:var(--green);color:#fff;margin-top:14px;padding:12px 28px}
+button.good{background:#d6f5e1;border-color:var(--green)}
+button.bad{background:#fde0db;border-color:var(--red)}
+#msg{min-height:1.5em;margin:12px 0 0;font-weight:700}
+.ok{color:var(--green)}.no{color:var(--red)}
+.tl{list-style:none;margin:0 0 14px;padding:0;text-align:left}
+.tl li{background:#eaf7f1;border-left:8px solid var(--green);border-radius:10px;padding:6px 12px;margin-bottom:6px;animation:pop .3s}
+.tl small{display:block;font-size:14px;opacity:.8}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:420px){.opts.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+/* ===== CONTEÚDO – edita aqui para mudar perguntas ===== */
+const S=[
+{emoji:"🐇",title:"Cena 1 · A vida do coelho",
+ intro:"Põe as etapas do ciclo de vida do coelho pela ordem certa. Toca na etapa que vem primeiro!",
+ type:"order",
+ steps:[
+  ["💞","Acasalamento","União do macho adulto e da fêmea adulta."],
+  ["✨","Fecundação","O espermatozoide e o óvulo unem-se e formam o ovo."],
+  ["🫧","Desenvolvimento do embrião","O embrião cresce dentro do útero da fêmea."],
+  ["🍼","Nascimento","As crias saem do corpo da mãe."],
+  ["🌱","Crescimento","As crias passam por juvenis e chegam a adultas. O ciclo recomeça!"]]},
+{emoji:"🧬",title:"Cena 2 · Sexuada ou assexuada?",
+ intro:"Lê cada pista e escolhe o tipo de reprodução.",
+ type:"q",shuffleQ:true,opts:["🧬 Sexuada","✂️ Assexuada"],
+ q:[
+  ["Há dois progenitores: um macho e uma fêmea.",0,"Na reprodução sexuada são precisos um macho e uma fêmea."],
+  ["Só existe um progenitor.",1,"Na assexuada basta um progenitor."],
+  ["Os descendentes são cópias exatas do progenitor.",1,"Sem células sexuais, os descendentes são cópias exatas."],
+  ["Há fecundação: o espermatozoide une-se ao óvulo.",0,"A fecundação só acontece na reprodução sexuada."],
+  ["Não há células sexuais.",1,"Na reprodução assexuada não intervêm células sexuais."],
+  ["⭐ Estrela-do-mar: o corpo divide-se e cada parte regenera o que falta.",1,"É a fragmentação e regeneração."],
+  ["🐇 Coelho",0,"O coelho tem dois progenitores e fecundação."],
+  ["Os descendentes parecem-se com os pais, mas não são iguais.",0,"Recebem informação genética do pai e da mãe."],
+  ["🪸 Hidra a formar pequenas gemas no corpo.",1,"É a gemulação: a gema cresce e separa-se."]]},
+{emoji:"🌊",title:"Cena 3 · Fecundação interna ou externa?",
+ intro:"Onde se unem o espermatozoide e o óvulo?",
+ type:"q",shuffleQ:true,opts:["🏠 Interna (dentro da fêmea)","🌊 Externa (no meio ambiente)"],
+ q:[
+  ["🦆 Pato",0,"No pato a fecundação é interna."],
+  ["🐞 Inseto",0,"No inseto a fecundação é interna."],
+  ["🐱 Lince",0,"No lince a fecundação é interna."],
+  ["🐇 Coelho",0,"No coelho a fecundação é interna."],
+  ["🐸 Rã",1,"A rã liberta as células sexuais na água: fecundação externa."],
+  ["O macho e a fêmea libertam as células sexuais na água.",1,"Isso é a fecundação externa."],
+  ["O espermatozoide e o óvulo unem-se no interior do corpo da fêmea.",0,"Isso é a fecundação interna."]]},
+{emoji:"🧪",title:"Cena 4 · Desafio final",
+ intro:"Última prova do laboratório. Escolhe a resposta certa!",
+ type:"q",shuffleO:true,
+ q:[
+  ["O que acontece se os animais de uma espécie deixarem de se reproduzir?",0,"A espécie extingue-se, desaparece para sempre.",["Extingue-se","Fica mais forte","Muda de espécie"]],
+  ["A união do espermatozoide com o óvulo chama-se…",0,"Formam uma só célula: o ovo.",["Fecundação","Nascimento","Gemulação"]],
+  ["Onde se desenvolve o embrião do coelho?",0,"Dentro do corpo da mãe, no útero.",["No útero da fêmea","Na água","Num ninho"]],
+  ["Na gemulação (como na hidra), como surge o novo animal?",0,"Uma gema cresce no corpo do progenitor e acaba por se separar.",["De uma gema que cresce e se separa","Do encontro de dois animais","De um ovo na água"]],
+  ["O que é o ciclo de vida?",0,"É a sequência de acontecimentos desde que o ser vivo é formado até ter descendentes.",["A sequência da vida de um ser vivo até produzir descendentes","O sítio onde o animal vive","A idade do animal"]],
+  ["Uma estrela-do-mar perde um braço e dele nasce outra estrela. Como se chama?",0,"É a fragmentação e regeneração, um tipo de reprodução assexuada.",["Fragmentação e regeneração","Fecundação externa","Acasalamento"]]]}
+];
+/* ===== MOTOR DO JOGO ===== */
+const app=document.getElementById('app');
+let si=0,k=-1,pts=0,fails=0,pl=null,sh=null,locked=false,qs=null;
+const MAX=S.reduce((n,s)=>n+(s.type=='order'?s.steps.length:s.q.length),0);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function show(h){const s=S[si];app.innerHTML=`<div class="top"><span>${s.emoji} ${s.title}</span><span class="score">⭐ ${pts}</span></div><div class="bar"><i style="width:${si/S.length*100}%"></i></div>${h}`}
+function next(){k++;draw()}
+function nextScene(){si++;k=-1;pl=null;qs=null;draw()}
+function draw(){
+ if(si>=S.length)return end();
+ const s=S[si];
+ if(k<0)return show(`<div class="card"><p class="big">${s.emoji}</p><p>${s.intro}</p><button class="go" onclick="next()">Começar!</button></div>`);
+ if(s.type=='order')return order(s);
+ if(!qs)qs=s.shuffleQ?shuf(s.q):s.q;
+ if(k>=qs.length)return nextScene();
+ qa(s);
+}
+function tl(s){return `<ol class="tl">${pl.map(i=>`<li>${s.steps[i][0]} <b>${s.steps[i][1]}</b><small>${s.steps[i][2]}</small></li>`).join('')}</ol>`}
+function order(s){
+ if(!pl){pl=[];sh=shuf(s.steps.map((_,i)=>i));fails=0}
+ const rem=sh.filter(i=>!pl.includes(i));
+ if(!rem.length){pts+=Math.max(0,s.steps.length-fails);return show(`<div class="card"><p class="q ok">🎉 Ciclo completo!</p>${tl(s)}<p>Repara: o ciclo acaba onde começou, com novos adultos prontos para se reproduzirem.</p><button class="go" onclick="nextScene()">Continuar</button></div>`)}
+ show(`<div class="card"><p class="q">Qual é a etapa n.º ${pl.length+1}?</p>${tl(s)}<div class="opts">${rem.map(i=>`<button onclick="pick(${i})">${s.steps[i][0]} ${s.steps[i][1]}</button>`).join('')}</div><p id="msg"></p></div>`);
+}
+function pick(i){
+ if(i==pl.length){pl.push(i);draw()}
+ else{fails++;const m=document.getElementById('msg');m.textContent='Ainda não é essa. Tenta outra vez! 🤔';m.className='no'}
+}
+function qa(s){
+ const it=qs[k],o=it[3]||s.opts;locked=false;
+ const ord=s.shuffleO?shuf(o.map((_,i)=>i)):o.map((_,i)=>i);
+ show(`<div class="card"><p class="small">Pergunta ${k+1} de ${qs.length}</p><p class="q">${it[0]}</p><div class="opts ${o.length==2?'two':''}">${ord.map(j=>`<button data-i="${j}" onclick="ans(${j})">${o[j]}</button>`).join('')}</div><p id="msg"></p></div>`);
+}
+function ans(j){
+ if(locked)return;locked=true;
+ const it=qs[k],right=j==it[1],m=document.getElementById('msg');
+ document.querySelectorAll('.opts button').forEach(b=>{b.disabled=true;if(+b.dataset.i==it[1])b.classList.add('good');else if(+b.dataset.i==j)b.classList.add('bad')});
+ if(right)pts++;
+ m.className=right?'ok':'no';
+ m.innerHTML=`${right?'✅ Certo!':'❌ Quase!'} ${it[2]}<br><button class="go" onclick="next()">Seguinte</button>`;
+ document.querySelector('.score').textContent='⭐ '+pts;
+}
+function end(){
+ const p=pts/MAX,st=p>=.9?3:p>=.6?2:1;
+ const msg=p>=.9?"És uma verdadeira cientista da natureza!":p>=.6?"Muito bem! Mais uma tentativa e chegas às três estrelas.":"Bom começo! Lê o resumo outra vez e volta a tentar.";
+ app.innerHTML=`<div class="card"><p class="big">${'🏅'.repeat(st)}</p><p class="q">Missão cumprida!</p><p>Fizeste <b>${pts}</b> de <b>${MAX}</b> pontos.</p><p>${msg}</p><button class="go" onclick="si=0;k=-1;pts=0;pl=null;qs=null;draw()">Jogar outra vez</button></div>`;
+}
+draw();
+</script>
+</body>
+</html>
