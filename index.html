@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BioRecursos · Banco de recursos de Biologia</title>
-  <meta name="description" content="Banco de recursos para professores de Ciências Naturais e Biologia: apresentações, resumos, jogos, escape rooms, quizzes, fichas e padlets, organizados por ano.">
+ <title>BioRecursos · Banco de recursos de Biologia e Geologia</title>
+  <meta name="description" content="Banco de recursos Para professores de Ciências Naturais, Biologia e Geologia: apresentações, resumos, jogos, escape rooms, quizzes, fichas e padlets, organizados por ano.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -198,7 +198,19 @@ pre.codigo{background:#1f2d27;color:#d9f5c5;padding:1.2rem;border-radius:14px;ov
 code{background:#f2f3ec;padding:.1rem .35rem;border-radius:6px;font-size:.92em}
 
 .pagina-form{scroll-margin-top:70px}.pagina-form h2{font-size:clamp(1.6rem,3.5vw,2.3rem);margin-bottom:.5rem}
-
+/* ---- Biologia e Geologia: ajustes ---- */
+.heroi-conteudo{max-width:1000px}
+.heroi h1{font-size:clamp(1.8rem,5vw,3.4rem)}
+.d1{width:110px}
+.d6{opacity:.75;animation:flutuar 9s ease-in-out infinite}
+/* vulcão em erupção */
+.vul-lava,.vul-fumo,.vul-brilho{transform-box:fill-box;transform-origin:center}
+.vul-lava{opacity:0;animation:vulLava 2.4s ease-out infinite}
+.vul-fumo{opacity:0;animation:vulFumo 4s ease-out infinite}
+.vul-brilho{animation:vulBrilho 1.2s ease-in-out infinite alternate}
+@keyframes vulLava{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx,0px),-46px) scale(1);opacity:0}}
+@keyframes vulFumo{0%{transform:translate(0,0) scale(.4);opacity:0}25%{opacity:.85}100%{transform:translate(var(--dx,0px),-30px) scale(1.7);opacity:0}}
+@keyframes vulBrilho{from{opacity:.75}to{opacity:1}}
 </style>
 <script>
 /* =====================================================================
@@ -412,31 +424,31 @@ const RECURSOS = [
   <!-- ===== HERÓI ===== -->
   <section class="heroi">
     <div class="deco" aria-hidden="true">
-      <!-- folha -->
-      <svg class="d d1" viewBox="0 0 100 100"><path d="M15 85C20 40 50 15 90 10 85 50 60 80 15 85z" fill="#7cc242"/><path d="M15 85C35 60 55 40 80 22" stroke="#3f8a2e" stroke-width="3" fill="none"/></svg>
-      <!-- célula -->
-      <svg class="d d2" viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="44" ry="38" fill="#c8f0ef" stroke="#4fb3bf" stroke-width="4"/><circle cx="56" cy="46" r="14" fill="#b67be6"/><circle cx="56" cy="46" r="5" fill="#7e46b8"/><ellipse cx="28" cy="60" rx="9" ry="5" fill="#ff8a5b"/><ellipse cx="70" cy="70" rx="7" ry="4" fill="#ff8a5b"/><circle cx="30" cy="36" r="3" fill="#4fb3bf"/><circle cx="76" cy="34" r="3" fill="#4fb3bf"/></svg>
-      <!-- ADN -->
-      <svg class="d d3" viewBox="0 0 60 140"><path d="M10 5C50 25 50 45 10 65S-30 105 10 125" stroke="#5b8def" stroke-width="5" fill="none" transform="translate(10 0)"/><path d="M50 5C10 25 10 45 50 65S90 105 50 125" stroke="#e85d75" stroke-width="5" fill="none" transform="translate(-10 0)"/><g stroke="#f5b700" stroke-width="3"><line x1="17" y1="15" x2="43" y2="15"/><line x1="22" y1="35" x2="38" y2="35"/><line x1="17" y1="55" x2="43" y2="55"/><line x1="17" y1="75" x2="43" y2="75"/><line x1="22" y1="95" x2="38" y2="95"/><line x1="17" y1="115" x2="43" y2="115"/></g></svg>
-      <!-- borboleta -->
-      <svg class="d d4" viewBox="0 0 100 80"><g class="asa-e"><path d="M48 40C30 5 5 5 8 25s25 20 40 15z" fill="#ff8a5b"/><path d="M48 42C30 50 15 70 28 74s18-15 20-32z" fill="#f5b700"/></g><g class="asa-d"><path d="M52 40C70 5 95 5 92 25S67 45 52 40z" fill="#ff8a5b"/><path d="M52 42C70 50 85 70 72 74S54 59 52 42z" fill="#f5b700"/></g><rect x="47" y="25" width="6" height="35" rx="3" fill="#4a3426"/><path d="M49 26C46 15 42 10 38 8M51 26c3-11 7-16 11-18" stroke="#4a3426" stroke-width="2" fill="none"/></svg>
-      <!-- microscópio -->
-      <svg class="d d5" viewBox="0 0 100 100"><rect x="20" y="85" width="60" height="9" rx="4" fill="#3d4a5c"/><path d="M60 85c0-20-8-32-22-36" stroke="#3d4a5c" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="36" y="8" width="14" height="44" rx="4" transform="rotate(-25 43 30)" fill="#5b8def"/><rect x="25" y="62" width="34" height="6" rx="3" fill="#3d4a5c"/><circle cx="58" cy="10" r="6" fill="#f5b700"/></svg>
-      <!-- peixe -->
-      <svg class="d d6" viewBox="0 0 120 70"><path d="M20 35C40 5 85 5 100 35 85 65 40 65 20 35z" fill="#4fb3bf"/><path d="M22 35L2 15v40z" fill="#3a9aa5"/><circle cx="82" cy="30" r="5" fill="#fff"/><circle cx="83" cy="30" r="2.5" fill="#123"/><path d="M55 20c5 10 5 20 0 30" stroke="#3a9aa5" stroke-width="3" fill="none"/></svg>
-      <!-- cogumelo -->
-      <svg class="d d7" viewBox="0 0 100 100"><path d="M10 50C10 20 90 20 90 50z" fill="#e85d75"/><circle cx="35" cy="38" r="6" fill="#fff"/><circle cx="60" cy="32" r="5" fill="#fff"/><circle cx="74" cy="44" r="4" fill="#fff"/><path d="M38 50h24l-4 40H42z" fill="#fff3e0" stroke="#e0c9a6" stroke-width="2"/></svg>
-      <!-- flor -->
-      <svg class="d d8" viewBox="0 0 100 100"><path d="M50 55v42" stroke="#58b947" stroke-width="5"/><path d="M50 80c10-10 22-10 28-6-8 8-18 10-28 6z" fill="#7cc242"/><g fill="#b67be6"><circle cx="50" cy="22" r="14"/><circle cx="72" cy="38" r="14"/><circle cx="64" cy="62" r="14"/><circle cx="36" cy="62" r="14"/><circle cx="28" cy="38" r="14"/></g><circle cx="50" cy="44" r="11" fill="#f5b700"/></svg>
-    </div>
+<!-- vulcão em erupção (geologia) -->
+<svg class="d d1" viewBox="0 0 100 100"><path d="M6 96l30-44h28l30 44z" fill="#8d6e63"/><path d="M47 60c-2 10-5 20-9 30M53 62c2 10 5 20 9 30" stroke="#ff8a5b" stroke-width="3" fill="none" stroke-linecap="round"/><path class="vul-brilho" d="M36 52h28l-5 8-7-6-6 8-6-6z" fill="#ff8a5b"/><circle class="vul-lava" cx="44" cy="50" r="4.5" fill="#f5b700" style="--dx:-16px"/><circle class="vul-lava" cx="50" cy="50" r="5.5" fill="#ff8a5b" style="--dx:0px;animation-delay:.5s"/><circle class="vul-lava" cx="56" cy="50" r="4.5" fill="#f5b700" style="--dx:16px;animation-delay:1s"/><circle class="vul-lava" cx="47" cy="50" r="4" fill="#f5b700" style="--dx:-7px;animation-delay:1.5s"/><circle class="vul-lava" cx="53" cy="50" r="4" fill="#ff8a5b" style="--dx:9px;animation-delay:1.9s"/><circle class="vul-fumo" cx="44" cy="40" r="9" fill="#cfd8dc" style="--dx:-10px"/><circle class="vul-fumo" cx="54" cy="38" r="10" fill="#b0bec5" style="--dx:8px;animation-delay:1.3s"/><circle class="vul-fumo" cx="48" cy="36" r="8" fill="#cfd8dc" style="--dx:-2px;animation-delay:2.6s"/></svg>
+<!-- célula -->
+<svg class="d d2" viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="44" ry="38" fill="#c8f0ef" stroke="#4fb3bf" stroke-width="4"/><circle cx="56" cy="46" r="14" fill="#b67be6"/><circle cx="56" cy="46" r="5" fill="#7e46b8"/><ellipse cx="28" cy="60" rx="9" ry="5" fill="#ff8a5b"/><ellipse cx="70" cy="70" rx="7" ry="4" fill="#ff8a5b"/><circle cx="30" cy="36" r="3" fill="#4fb3bf"/><circle cx="76" cy="34" r="3" fill="#4fb3bf"/></svg>
+<!-- ADN -->
+<svg class="d d3" viewBox="0 0 60 140"><path d="M10 5C50 25 50 45 10 65S-30 105 10 125" stroke="#5b8def" stroke-width="5" fill="none" transform="translate(10 0)"/><path d="M50 5C10 25 10 45 50 65S90 105 50 125" stroke="#e85d75" stroke-width="5" fill="none" transform="translate(-10 0)"/><g stroke="#f5b700" stroke-width="3"><line x1="17" y1="15" x2="43" y2="15"/><line x1="22" y1="35" x2="38" y2="35"/><line x1="17" y1="55" x2="43" y2="55"/><line x1="17" y1="75" x2="43" y2="75"/><line x1="22" y1="95" x2="38" y2="95"/><line x1="17" y1="115" x2="43" y2="115"/></g></svg>
+<!-- borboleta -->
+<svg class="d d4" viewBox="0 0 100 80"><g class="asa-e"><path d="M48 40C30 5 5 5 8 25s25 20 40 15z" fill="#ff8a5b"/><path d="M48 42C30 50 15 70 28 74s18-15 20-32z" fill="#f5b700"/></g><g class="asa-d"><path d="M52 40C70 5 95 5 92 25S67 45 52 40z" fill="#ff8a5b"/><path d="M52 42C70 50 85 70 72 74S54 59 52 42z" fill="#f5b700"/></g><rect x="47" y="25" width="6" height="35" rx="3" fill="#4a3426"/><path d="M49 26C46 15 42 10 38 8M51 26c3-11 7-16 11-18" stroke="#4a3426" stroke-width="2" fill="none"/></svg>
+<!-- microscópio -->
+<svg class="d d5" viewBox="0 0 100 100"><rect x="20" y="85" width="60" height="9" rx="4" fill="#3d4a5c"/><path d="M60 85c0-20-8-32-22-36" stroke="#3d4a5c" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="36" y="8" width="14" height="44" rx="4" transform="rotate(-25 43 30)" fill="#5b8def"/><rect x="25" y="62" width="34" height="6" rx="3" fill="#3d4a5c"/><circle cx="58" cy="10" r="6" fill="#f5b700"/></svg>
+<!-- amonite fóssil (geologia) -->
+<svg class="d d6" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#d9b992" stroke="#8d6e63" stroke-width="4"/><path d="M50 50a4 4 0 0 1 4 4a8 8 0 0 1 -8 8a14 14 0 0 1 -14 -14a22 22 0 0 1 22 -22a32 32 0 0 1 32 32" stroke="#a67c52" stroke-width="12" stroke-dasharray="2 7" fill="none"/><path d="M50 50a4 4 0 0 1 4 4a8 8 0 0 1 -8 8a14 14 0 0 1 -14 -14a22 22 0 0 1 22 -22a32 32 0 0 1 32 32" stroke="#8d6e63" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+<!-- cogumelo -->
+<svg class="d d7" viewBox="0 0 100 100"><path d="M10 50C10 20 90 20 90 50z" fill="#e85d75"/><circle cx="35" cy="38" r="6" fill="#fff"/><circle cx="60" cy="32" r="5" fill="#fff"/><circle cx="74" cy="44" r="4" fill="#fff"/><path d="M38 50h24l-4 40H42z" fill="#fff3e0" stroke="#e0c9a6" stroke-width="2"/></svg>
+<!-- flor -->
+<svg class="d d8" viewBox="0 0 100 100"><path d="M50 55v42" stroke="#58b947" stroke-width="5"/><path d="M50 80c10-10 22-10 28-6-8 8-18 10-28 6z" fill="#7cc242"/><g fill="#b67be6"><circle cx="50" cy="22" r="14"/><circle cx="72" cy="38" r="14"/><circle cx="64" cy="62" r="14"/><circle cx="36" cy="62" r="14"/><circle cx="28" cy="38" r="14"/></g><circle cx="50" cy="44" r="11" fill="#f5b700"/></svg>
+</div>
 
     <div class="heroi-conteudo">
       <span class="etiqueta">🔬 Para professores de Ciências Naturais e Biologia</span>
-      <h1>Todos os teus recursos de <span class="destaque">Biologia</span>, num só lugar</h1>
+      <h1>Todos os teus recursos de <span class="destaque">Biologia e Geologia</span>, num só lugar</h1>
       <p class="sub">Apresentações, resumos, jogos de cartas, escape rooms, quizzes, fichas, padlets e links úteis — organizados do 5.º ao 12.º ano.</p>
       <form class="pesquisa" id="form-pesquisa" role="search">
         <span aria-hidden="true">🔎</span>
-        <input type="search" id="pesquisa-heroi" placeholder="Pesquisar: fotossíntese, célula, ecossistemas…" aria-label="Pesquisar recursos">
+        <input type="search" id="pesquisa-heroi" placeholder="Pesquisar: fotossíntese, vulcões, ecossistemas…" aria-label="Pesquisar recursos">
         <button type="submit">Procurar</button>
       </form>
       <div class="estatisticas" id="estatisticas"></div>
